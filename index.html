@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Live Conversation</title>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
+        integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    <script crossorigin src="https://unpkg.com/@daily-co/daily-js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #1e3c72, #2a5298);
+            color: white;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        h1 {
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        #video-call-container {
+            width: 80%;
+            max-width: 900px;
+            height: 500px;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Live Conversation</h1>
+    <div id="video-call-container"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const container = document.getElementById('video-call-container');
+
+            const callFrame = window.DailyIframe.createFrame(container, {
+                iframeStyle: {
+                    width: '100%',
+                    height: '100%',
+                    border: 'none',
+                }
+            });
+
+            callFrame.join({ url: 'https://tavus.daily.co/c402851d89c8' });
+        });
+    </script>
+</body>
+
+</html>
+
+
+    <!-- <script>
+        const options = {
+            method: 'POST',
+            headers: {
+                'x-api-key': 'f6899351e54743dab7ec5a04b56ca070',
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                replica_id: "r4c41453d2",
+                persona_id: "p2fbd605",
+                callback_url: "https://yourwebsite.com/webhook",
+                conversation_name: "A Meeting with Hassaan",
+                conversational_context: "You are about to talk to Hassaan, one of the cofounders of Tavus. He loves to talk about AI, startups, and racing cars.",
+                custom_greeting: "Hey there Hassaan, long time no see!",
+                properties: {
+                    max_call_duration: 3600,
+                    participant_left_timeout: 60,
+                    participant_absent_timeout: 300,
+                    enable_recording: true,
+                    enable_transcription: true,
+                    apply_greenscreen: true,
+                    language: "english"
+                }
+            })
+        };
+
+        fetch('https://tavusapi.com/v2/conversations', options)
+            .then(response => response.json())
+            .then(response => console.log(response))
+            .catch(err => console.error(err));
+    </script> -->
+
+<!-- </html> -->
